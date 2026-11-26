@@ -29,10 +29,8 @@ if (hamburger) {
 const typingText = document.querySelector('.typing-text');
 if (typingText) {
     const texts = [
-        'Aspiring Full Stack Developer',
-        'Web Developer',
-        'Problem Solver',
-        'CSE Student'
+        'AI Engineer',
+        'Full Stack Developer'
     ];
     let textIndex = 0;
     let charIndex = 0;
@@ -117,6 +115,7 @@ function animateSkills() {
 if (skillBars.length > 0) {
     window.addEventListener('scroll', animateSkills);
     animateSkills(); 
+}
 
 const observerOptions = {
     threshold: 0.1,
@@ -155,6 +154,13 @@ if (contactForm) {
         contactForm.reset();
     });
 }
+
+    document.querySelectorAll('.skill-logo').forEach(logo => {
+        logo.addEventListener('error', () => {
+            logo.hidden = true;
+            logo.nextElementSibling.hidden = false;
+        });
+    });
 
 
 function showNotification(message, type = 'info') {
@@ -290,5 +296,4 @@ window.addEventListener('load', () => {
     }, 100);
 });
 
-console.log('🦊 ShadowFox Portfolio - Loaded Successfully!');
-}
+console.log('Portfolio loaded successfully!');
